@@ -1,0 +1,117 @@
+# AGENTS.md
+
+Navodila za kodirnega agenta, ki dela na projektu UNIKAT. Spletna aplikacija za poročne storitve, ličenje in naročila cvetja: React frontend, Express backend, PostgreSQL s Prismo.
+
+## Ukazi
+
+Backend (mapa `backend`):
+
+```bash
+npm install                # namestitev
+npx prisma migrate dev     # migracije na lokalni bazi (samo z dovoljenjem uporabnika)
+npm run dev                # razvojni strežnik, http://localhost:3000
+npm run lint               # ESLint
+npm test                   # Vitest
+npm run build              # prisma generate + esbuild v dist/server.js
+```
+
+Frontend (mapa `frontend`):
+
+```bash
+npm install
+npm run dev                # Vite, http://localhost:5173
+npm run lint
+npm test
+npm run build              # tsc + vite build v dist/
+```
+
+Lokalna baza: `docker start unikat-db` (PostgreSQL v Dockerju). Backend potrebuje `backend/.env` z `DATABASE_URL` in `SESSION_SECRET`. Datoteke `.env` ne beri in ne spreminjaj.
+
+## Struktura projekta
+
+```
+backend/
+  src/server.ts            # Express app, CORS, seje, priklop poti
+  src/routes/              # API poti (npr. auth.ts -> /api/auth)
+  src/middleware/          # requireAuth in drugi middleware
+  src/config/prisma.ts     # Prisma client (default export)
+  prisma/schema.prisma     # podatkovni model
+  prisma/migrations/       # migracije (ne spreminjaj)
+  tests/                   # Vitest + Supertest testi
+frontend/
+  src/App.tsx              # usmerjanje glede na window.location.pathname
+  src/pages/               # strani (Dashboard, BookingPage ...)
+  src/config.ts            # API_URL iz VITE_API_URL
+  src/types.ts             # skupni tipi (User ...)
+docs/                      # dokumentacija projekta
+.github/workflows/ci-cd.yml  # CI/CD cevovod (lint, build, test, deploy)
+```
+
+## Dokumentacija in kdaj jo prebrati
+
+- `docs/05-uporabniske-zgodbe.md`: preden začneš novo funkcionalnost. Sprejemni kriteriji so tam.
+- `docs/03-podatkovni-model.md` in `backend/prisma/schema.prisma`: preden se dotakneš podatkov ali API-ja.
+- `docs/adr/`: preden spremeniš arhitekturo, avtentikacijo ali način shranjevanja. Odločitve v ADR-jih upoštevaj.
+- `docs/06-wireframes.md` in `docs/wireframes/`: preden narediš novo stran.
+- `docs/specs/NNN-ime/`: specifikacija, načrt in naloge za funkcionalnost, na kateri delaš. Delaj po `tasks.md` in sproti označuj opravljene naloge.
+
+## Konvencije
+
+Splošno:
+- TypeScript povsod, brez `any`. Skupne tipe daj v `frontend/src/types.ts`.
+- Besedila za uporabnika in sporočila napak so v slovenščini, imena v kodi (spremenljivke, funkcije, datoteke) v angleščini.
+- Backend uporablja ES module: relativni importi imajo končnico `.js` (npr. `../config/prisma.js`).
+
+Backend:
+- Nova skupina poti je svoja datoteka v `src/routes/` in se priklopi v `server.ts` pod `/api/<ime>`.
+- Validacija in poslovna pravila so vedno na backendu (ADR 0003). Frontend validacija je samo za udobje.
+- Odgovori so JSON. Napake vrnejo `{ message: "..." }` s pravo statusno kodo (400 validacija, 401 ni prijave, 403 ni pravic, 404 ne obstaja, 409 konflikt, 500 napaka strežnika).
+- Zaščitene poti uporabljajo middleware `requireAuth`.
+- Nikoli ne vračaj `passwordHash`. Uporabi `select` s polji, ki jih frontend potrebuje.
+
+Frontend:
+- Klici API-ja uporabljajo `${API_URL}` iz `src/config.ts` in `credentials: "include"`, kadar je potrebna seja.
+- Nova stran je komponenta v `src/pages/` in se doda v `App.tsx`.
+
+Testi:
+- Backend testi so v `backend/tests/*.test.ts`. Prisma je mockana z `vi.mock("../src/config/prisma.js")`, testi se ne povezujejo na bazo.
+- Frontend testi so ob komponenti (`Ime.test.tsx`) in uporabljajo Testing Library.
+- Za vsako novo API pot dodaj teste za uspešen primer in vsaj eno napako validacije.
+
+Git:
+- Delaj v ločeni veji (`feature/...`, `fix/...`, `docs/...`), spremembe gredo v `main` samo prek pull requesta.
+- Commit sporočila so v slovenščini, kratka in opisna.
+
+## Preden oddaš spremembo
+
+V mapi, ki si jo spremenil (backend, frontend ali obe), obvezno poženi:
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+Če kaj od tega pade, napako popravi, preden spremembo predaš uporabniku. Ne izklapljaj pravil linterja in ne briši testov, da bi prišel skozi.
+
+## Česa ne spreminjaj brez izrecne potrditve uporabnika
+
+- `backend/prisma/migrations/` in ukazi `prisma migrate` (spremembe baze)
+- `backend/prisma/schema.prisma` (podatkovni model)
+- `.github/workflows/` (CI/CD cevovod)
+- `.env`, `.env.*` in druge datoteke s skrivnostmi
+- `.claude/settings.json` in `.mcp.json` (nastavitve agenta)
+- `package.json` odvisnosti (nameščanje novih knjižnic)
+- `frontend/public/vercel.json` in nastavitve namestitve
+
+## Varnostne omejitve
+
+Omejitve so nastavljene v `.claude/settings.json` in jih agent ne more obiti:
+
+- Branje `.env`, `.env.*` in zasebnih ključev (`*.pem`, `*.key`) je prepovedano.
+- Prepovedani ukazi: `rm -rf`, `git push --force`, `git reset --hard`, `git push` na `main`.
+- Hook po vsakem urejanju `.ts` ali `.tsx` datoteke samodejno zažene ESLint na spremenjeni datoteki.
+
+## MCP
+
+Konfiguracija je v `.mcp.json`. Na voljo je GitHub MCP strežnik (pull requesti, issues, stanje cevovoda). Token se bere iz okoljske spremenljivke in ni zapisan v repozitoriju.
