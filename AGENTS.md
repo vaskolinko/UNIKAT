@@ -106,11 +106,12 @@ npm run build
 
 ## Varnostne omejitve
 
-Omejitve so nastavljene v `.claude/settings.json` in jih agent ne more obiti:
+Omejitve so nastavljene v `.claude/settings.json`:
 
-- Branje `.env`, `.env.*` in zasebnih ključev (`*.pem`, `*.key`) je prepovedano.
-- Prepovedani ukazi: `rm -rf`, `git push --force`, `git reset --hard`, `git push` na `main`.
-- Hook po vsakem urejanju `.ts` ali `.tsx` datoteke samodejno zažene ESLint na spremenjeni datoteki.
+- Prepovedano (deny): branje in urejanje `.env` in `.env.*`, branje zasebnih ključev (`*.pem`, `*.key`), ukazi `rm -rf`, `rm -r`, `git push --force` (in `-f`), `git reset --hard`, `git push` na `main` ter `Remove-Item` v PowerShellu.
+- Zahteva potrditev (ask): `git push`, `npm install`, `npx prisma`, urejanje `backend/prisma/`, `.github/workflows/`, `.claude/settings.json`, `.mcp.json` in `frontend/public/vercel.json`.
+- Dovoljeno brez vprašanja (allow): `npm run lint`, `npm test`, `npm run test:coverage`, `npm run build`, `git status`, `git diff`, `git log`.
+- Hook `.claude/hooks/lint-changed-file.mjs` po vsakem urejanju `.ts` ali `.tsx` datoteke v `backend/` ali `frontend/` zažene `eslint --fix` na tej datoteki. Če napake ostanejo, jih agent dobi nazaj in jih mora popraviti.
 
 ## MCP
 
