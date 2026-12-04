@@ -115,4 +115,10 @@ Omejitve so nastavljene v `.claude/settings.json`:
 
 ## MCP
 
-Konfiguracija je v `.mcp.json`. Na voljo je GitHub MCP strežnik (pull requesti, issues, stanje cevovoda). Token se bere iz okoljske spremenljivke in ni zapisan v repozitoriju.
+Konfiguracija je v `.mcp.json`. Na voljo je GitHub MCP strežnik za repozitorij `vaskolinko/UNIKAT`:
+
+- Uporabi ga za pregled pull requestov, issues in stanja GitHub Actions (npr. ali je cevovod na PR zelen in zakaj je job padel).
+- Pull request lahko odpreš samo, ko uporabnik to izrecno zahteva. PR vedno cilja vejo `main` v forku `vaskolinko/UNIKAT`, ne izvornega repozitorija.
+- Ne mergaj PR-jev in ne spreminjaj nastavitev repozitorija.
+
+Token se bere iz okoljske spremenljivke `GITHUB_PAT` in ni zapisan v repozitoriju.
