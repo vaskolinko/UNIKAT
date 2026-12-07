@@ -63,50 +63,50 @@ Skill: `write-backend-test`. Prisma je mockana, datumi so relativni na današnji
 
 ## 3. Frontend: koda
 
-- [ ] **T3.1** V `frontend/src/types.ts` spremeni `User.id` iz `number` v `string`. V `frontend/src/pages/Dashboard.test.tsx` zamenjaj `id: 1` z UUID nizom.
+- [x] **T3.1** V `frontend/src/types.ts` spremeni `User.id` iz `number` v `string`. V `frontend/src/pages/Dashboard.test.tsx` zamenjaj `id: 1` z UUID nizom.
   - Opravljeno, ko: `npm test` in `npm run build` v `frontend` uspeta.
-- [ ] **T3.2** V `types.ts` dodaj tipe `FlowerOrderType`, `FlowerOrderSize`, `FulfillmentMethod`, `OrderStatus` (unije nizov), `FlowerOrder` in `FlowerOrderInput`.
+- [x] **T3.2** V `types.ts` dodaj tipe `FlowerOrderType`, `FlowerOrderSize`, `FulfillmentMethod`, `OrderStatus` (unije nizov), `FlowerOrder` in `FlowerOrderInput`.
   - Opravljeno, ko: tipi ustrezajo odgovoru API-ja iz plana 2.1 in lint je čist.
-- [ ] **T3.3** Ustvari `frontend/src/utils/flowerOrderDate.ts` s funkcijami `getToday()`, `getMaxRequestedDate()` (ista pravila kot backend) in `formatDate()` (`YYYY-MM-DD…` → `dd. mm. llll`).
+- [x] **T3.3** Ustvari `frontend/src/utils/flowerOrderDate.ts` s funkcijami `getToday()`, `getMaxRequestedDate()` (ista pravila kot backend) in `formatDate()` (`YYYY-MM-DD…` → `dd. mm. llll`).
   - Opravljeno, ko: funkcije so izvožene, tipizirane in lint je čist.
-- [ ] **T3.4** Ustvari `frontend/src/pages/FlowerOrderPage.tsx` z glavo in navigacijo (kot na `BookingPage`) ter konstantami s slovenskimi oznakami enumov.
+- [x] **T3.4** Ustvari `frontend/src/pages/FlowerOrderPage.tsx` z glavo in navigacijo (kot na `BookingPage`) ter konstantami s slovenskimi oznakami enumov.
   - Opravljeno, ko: komponenta se izriše brez napak in lint je čist.
-- [ ] **T3.5** Dodaj obrazec: izbire za vrsto, velikost in način izvedbe, `type="date"` z `min`/`max`, `type="number"` z `min=1`, `max=50`, `step=1` in `textarea` z `maxLength=500` in števcem znakov.
+- [x] **T3.5** Dodaj obrazec: izbire za vrsto, velikost in način izvedbe, `type="date"` z `min`/`max`, `type="number"` z `min=1`, `max=50`, `step=1` in `textarea` z `maxLength=500` in števcem znakov.
   - Opravljeno, ko: vsa polja imajo `label` in atribute iz plana 3.3.
-- [ ] **T3.6** Dodaj namig „Pri dostavi v opombo vpiši naslov dostave (ulica, hišna številka, kraj).“, ki se prikaže samo pri `DELIVERY`.
+- [x] **T3.6** Dodaj namig „Pri dostavi v opombo vpiši naslov dostave (ulica, hišna številka, kraj).“, ki se prikaže samo pri `DELIVERY`.
   - Opravljeno, ko: namig se ob preklopu načina izvedbe pravilno prikaže in skrije.
-- [ ] **T3.7** Dodaj `onSubmit`: izrecna validacija vseh polj z istimi pravili kot backend (pri napaki sporočilo v `role="alert"` in brez klica API-ja), nato `POST` s `credentials: "include"`. Ob napaki strežnika prikaži `data.message`, ob napaki povezave pa „Povezava s strežnikom ni uspela.“
+- [x] **T3.7** Dodaj `onSubmit`: izrecna validacija vseh polj z istimi pravili kot backend (pri napaki sporočilo v `role="alert"` in brez klica API-ja), nato `POST` s `credentials: "include"`. Ob napaki strežnika prikaži `data.message`, ob napaki povezave pa „Povezava s strežnikom ni uspela.“
   - Opravljeno, ko: neveljavni podatki ne sprožijo `fetch`, veljavni pošljejo pravilno JSON telo.
-- [ ] **T3.8** Dodaj povzetek oddanega naročila (vrsta, velikost, količina, način izvedbe, datum, opomba, status) in ponastavitev obrazca po uspešni oddaji.
+- [x] **T3.8** Dodaj povzetek oddanega naročila (vrsta, velikost, količina, način izvedbe, datum, opomba, status) in ponastavitev obrazca po uspešni oddaji.
   - Opravljeno, ko: po odgovoru 201 so na strani vidni vsi podatki naročila iz odgovora.
-- [ ] **T3.9** Dodaj seznam lastnih naročil: `GET` ob nalaganju s `credentials: "include"`, prikaz vrste, količine, datuma in statusa ter sporočilo, ko naročil ni. Po uspešni oddaji se novo naročilo prikaže na vrhu seznama.
+- [x] **T3.9** Dodaj seznam lastnih naročil: `GET` ob nalaganju s `credentials: "include"`, prikaz vrste, količine, datuma in statusa ter sporočilo, ko naročil ni. Po uspešni oddaji se novo naročilo prikaže na vrhu seznama.
   - Opravljeno, ko: seznam prikazuje podatke iz odgovora `GET` in se po oddaji posodobi.
-- [ ] **T3.10** Po potrebi dodaj sloge v `frontend/src/App.css` (obrazec, namig, povzetek, seznam) v obstoječem slogu.
+- [x] **T3.10** Po potrebi dodaj sloge v `frontend/src/App.css` (obrazec, namig, povzetek, seznam) v obstoječem slogu.
   - Opravljeno, ko: stran je urejena in skladna z drugimi stranmi, obstoječi razredi niso spremenjeni.
-- [ ] **T3.11** V `frontend/src/App.tsx` dodaj `isFlowerOrderPage` (`/flower-orders`) in prikaz `<FlowerOrderPage />` za prijavljenega uporabnika.
+- [x] **T3.11** V `frontend/src/App.tsx` dodaj `isFlowerOrderPage` (`/flower-orders`) in prikaz `<FlowerOrderPage />` za prijavljenega uporabnika.
   - Opravljeno, ko: prijavljen uporabnik na `/flower-orders` vidi novo stran in build uspe.
-- [ ] **T3.12** V `frontend/src/pages/BookingPage.tsx` spremeni kartico „Cvetlični aranžmaji in šopki“ v povezavo na `/flower-orders` z besedilom „Naroči →“.
+- [x] **T3.12** V `frontend/src/pages/BookingPage.tsx` spremeni kartico „Cvetlični aranžmaji in šopki“ v povezavo na `/flower-orders` z besedilom „Naroči →“.
   - Opravljeno, ko: klik na kartico odpre stran za naročilo, druge kartice pa ostanejo „Kmalu na voljo“.
 
 ## 4. Frontend: testi
 
 Testing Library, `fetch` mockan z `vi.stubGlobal`.
 
-- [ ] **T4.1** Ustvari `frontend/src/utils/flowerOrderDate.test.ts` z istimi mejnimi primeri kot T2.2 ter testom za `formatDate`.
+- [x] **T4.1** Ustvari `frontend/src/utils/flowerOrderDate.test.ts` z istimi mejnimi primeri kot T2.2 ter testom za `formatDate`.
   - Opravljeno, ko: testi so zeleni.
-- [ ] **T4.2** Ustvari `frontend/src/pages/FlowerOrderPage.test.tsx`. Test: ob nalaganju pokliče `GET /api/flower-orders` s `credentials: "include"` in prikaže seznam.
+- [x] **T4.2** Ustvari `frontend/src/pages/FlowerOrderPage.test.tsx`. Test: ob nalaganju pokliče `GET /api/flower-orders` s `credentials: "include"` in prikaže seznam.
   - Opravljeno, ko: test je zelen.
-- [ ] **T4.3** Test atributov: datum ima pravilna `min`/`max`, količina `min="1"`, `max="50"`, `step="1"`, opomba `maxLength="500"`. Pričakovana `min` in `max` izračunaj v testu relativno na današnji dan (`new Date()`): `min` je današnji datum, `max` pa isti dan naslednjega meseca, oba v obliki `YYYY-MM-DD`. Fiksnih datumov ne zapisuj.
+- [x] **T4.3** Test atributov: datum ima pravilna `min`/`max`, količina `min="1"`, `max="50"`, `step="1"`, opomba `maxLength="500"`. Pričakovana `min` in `max` izračunaj v testu relativno na današnji dan (`new Date()`): `min` je današnji datum, `max` pa isti dan naslednjega meseca, oba v obliki `YYYY-MM-DD`. Fiksnih datumov ne zapisuj.
   - Opravljeno, ko: test je zelen in ostane zelen ne glede na dan zagona (v testu ni zapisanega fiksnega datuma).
-- [ ] **T4.4** Test uspešne oddaje: `POST` s pravilnim telesom in prikazan povzetek z vsemi podatki.
+- [x] **T4.4** Test uspešne oddaje: `POST` s pravilnim telesom in prikazan povzetek z vsemi podatki.
   - Opravljeno, ko: test je zelen.
-- [ ] **T4.5** Testi neveljavnih podatkov: količina `0`, `51`, `1.5` in datum izven obdobja prikažejo napako, `POST` pa ni klican. Neveljavne datume izračunaj relativno na današnji dan: včeraj (danes − 1 dan) in dan po zgornji meji (isti dan naslednjega meseca + 1 dan). Veljaven datum za ostala polja je npr. danes + 3 dni. Fiksnih datumov ne zapisuj.
+- [x] **T4.5** Testi neveljavnih podatkov: količina `0`, `51`, `1.5` in datum izven obdobja prikažejo napako, `POST` pa ni klican. Neveljavne datume izračunaj relativno na današnji dan: včeraj (danes − 1 dan) in dan po zgornji meji (isti dan naslednjega meseca + 1 dan). Veljaven datum za ostala polja je npr. danes + 3 dni. Fiksnih datumov ne zapisuj.
   - Opravljeno, ko: testi so zeleni in ostanejo zeleni ne glede na dan zagona (v testih ni zapisanega fiksnega datuma).
-- [ ] **T4.6** Test namiga: prikaže se pri „Dostava“ in izgine pri „Prevzem“.
+- [x] **T4.6** Test namiga: prikaže se pri „Dostava“ in izgine pri „Prevzem“.
   - Opravljeno, ko: test je zelen.
-- [ ] **T4.7** Test napake strežnika: ob odgovoru 400 se prikaže `message` iz odgovora.
+- [x] **T4.7** Test napake strežnika: ob odgovoru 400 se prikaže `message` iz odgovora.
   - Opravljeno, ko: test je zelen.
-- [ ] **T4.8** Test, da stran ne omenja plačila (`queryByText(/plačil/i)` je `null`).
+- [x] **T4.8** Test, da stran ne omenja plačila (`queryByText(/plačil/i)` je `null`).
   - Opravljeno, ko: test je zelen in `npm test` v `frontend` je v celoti zelen.
 
 ## 5. Preverjanje

@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import BookingPage from "./pages/BookingPage";
 import GalleryPage from "./pages/GalleryPage";
 import CommunityPage from "./pages/CommunityPage";
+import FlowerOrderPage from "./pages/FlowerOrderPage";
 import type { User } from "./types";
 import { API_URL } from "./config";
 function App() {
@@ -17,6 +18,7 @@ function App() {
   const isBookingPage = currentPath === "/booking";
   const isGalleryPage = currentPath === "/gallery";
   const isCommunityPage = currentPath === "/community";
+  const isFlowerOrderPage = currentPath === "/flower-orders";
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -175,6 +177,10 @@ if (currentUser && isGalleryPage) {
 
 if (currentUser && isCommunityPage) {
   return <CommunityPage />;
+}
+
+if (currentUser && isFlowerOrderPage) {
+  return <FlowerOrderPage />;
 }
 
 if (isHomePage) {
