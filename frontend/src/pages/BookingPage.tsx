@@ -21,12 +21,12 @@ function BookingPage() {
         <h2>Izberi svojo storitev</h2>
 
         <div className="dashboard-grid">
-          <article className="dashboard-card">
+          <a href="/flower-orders" className="dashboard-card">
             <span>✿</span>
             <h3>Cvetlični aranžmaji in šopki</h3>
             <p>Unikatni cvetlični izdelki za posebne trenutke.</p>
-            <strong>Kmalu na voljo</strong>
-          </article>
+            <strong>Naroči →</strong>
+          </a>
 
           <article className="dashboard-card">
             <span>♡</span>

@@ -4,7 +4,7 @@ import Dashboard from "./Dashboard";
 import type { User } from "../types";
 
 const user: User = {
-  id: 1,
+  id: "3f2b8c1e-5d4a-4e6f-9a7b-1c2d3e4f5a6b",
   firstName: "Ana",
   lastName: "Novak",
   email: "ana@example.com",

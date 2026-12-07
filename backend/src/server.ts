@@ -6,6 +6,7 @@ import connectPgSimple from "connect-pg-simple";
 import { Pool } from "pg";
 import { requireAuth } from "./middleware/authMiddleware.js";
 import authRoutes from "./routes/auth.js";
+import flowerOrderRoutes from "./routes/flowerOrders.js";
 
 dotenv.config();
 
@@ -66,6 +67,7 @@ app.use(
 );
 
 app.use("/api/auth", authRoutes);
+app.use("/api/flower-orders", flowerOrderRoutes);
 
 app.get("/", (_req, res) => {
   res.json({

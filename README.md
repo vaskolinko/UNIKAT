@@ -191,3 +191,42 @@ Backend je nameščen na brezplačnem paketu storitve Render, ki se po daljši n
 4. **Deploy:** izvede se samo ob pushu na `main` in samo, če so prejšnje faze uspešne. Uporabi artefakte iz faze build, frontend namesti na Vercel, backend pa na Render. Podatkovna baza PostgreSQL je nameščena na storitvi Neon.
 
 Tokeni in gesla za namestitev so shranjeni kot GitHub Secrets v okolju `production` oziroma kot okoljske spremenljivke na storitvi Render.
+
+## 9. Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **Claude Code**. Vsa navodila, kontekst in omejitve za agenta so shranjeni v repozitoriju.
+
+### Zagon
+
+1. Namesti Claude Code (Windows, PowerShell):
+
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+2. Za GitHub MCP ustvari fine-grained token za repozitorij in ga shrani v okoljsko spremenljivko `GITHUB_PAT`:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable("GITHUB_PAT", "<token>", "User")
+   ```
+
+3. V korenu projekta zaženi agenta:
+
+   ```bash
+   claude
+   ```
+
+   Ob prvem zagonu potrdi uporabo MCP strežnika `github` iz `.mcp.json`. Stanje strežnika preveriš z ukazom `/mcp`.
+
+### Datoteke za agenta
+
+- **AGENTS.md:** glavna navodila za agenta (ukazi, struktura projekta, dokumentacija, konvencije, pravila pred oddajo in omejitve).
+- **CLAUDE.md:** uvozi AGENTS.md za Claude Code.
+- **.claude/settings.json:** varnostne omejitve (prepovedan dostop do `.env` in ključev, prepovedani nevarni ukazi, potrditev za migracije in workflowe) in hook za lint.
+- **.claude/hooks/lint-changed-file.mjs:** po vsakem urejanju `.ts` ali `.tsx` datoteke zažene ESLint na tej datoteki.
+- **.claude/skills/:** ponovljivi postopki:
+  - `add-api-endpoint`: dodajanje nove API končne točke,
+  - `write-backend-test`: pisanje backend testov po konvencijah projekta,
+  - `write-adr`: pisanje novega ADR.
+- **.mcp.json:** konfiguracija GitHub MCP strežnika. Token se bere iz okoljske spremenljivke `GITHUB_PAT`.
+- **docs/specs/:** specifikacije funkcionalnosti, razvitih z agentom (`spec.md`, `plan.md`, `tasks.md`).

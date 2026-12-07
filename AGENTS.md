@@ -77,9 +77,11 @@ Testi:
 - Backend testi so v `backend/tests/*.test.ts`. Prisma je mockana z `vi.mock("../src/config/prisma.js")`, testi se ne povezujejo na bazo.
 - Frontend testi so ob komponenti (`Ime.test.tsx`) in uporabljajo Testing Library.
 - Za vsako novo API pot dodaj teste za uspešen primer in vsaj eno napako validacije.
+- Datume v testih (backend in frontend) računaj relativno na današnji dan, ne zapisuj fiksnih datumov, razen pri testih pomožnih funkcij z vnaprej podanim "danes".
 
 Git:
-- Delaj v ločeni veji (`feature/...`, `fix/...`, `docs/...`), spremembe gredo v `main` samo prek pull requesta.
+- Razvoj poteka na veji `razvoj`. Spremembe gredo v `main` samo prek pull requesta iz `razvoj`. Ne ustvarjaj novih vej, razen če uporabnik to izrecno zahteva.
+- Pred začetkom dela preveri, da je `razvoj` posodobljen z `main`.
 - Commit sporočila so v slovenščini, kratka in opisna.
 
 ## Preden oddaš spremembo
