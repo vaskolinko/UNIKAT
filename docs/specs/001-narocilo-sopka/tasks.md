@@ -6,59 +6,59 @@ Naloge izvajaj po vrsti in vsako označi (`- [x]`) takoj, ko je izpolnjen pogoj 
 
 ## 0. Priprava
 
-- [ ] **T0.1** Preveri, da je veja `razvoj` posodobljena z `main` (AGENTS.md), in jo po potrebi posodobi.
+- [x] **T0.1** Preveri, da je veja `razvoj` posodobljena z `main` (AGENTS.md), in jo po potrebi posodobi.
   - Opravljeno, ko: `git merge-base --is-ancestor main razvoj` uspe in je trenutna veja `razvoj`.
 
 ## 1. Backend: koda
 
 Skill: `add-api-endpoint`.
 
-- [ ] **T1.1** Ustvari `backend/src/utils/flowerOrderDate.ts` s funkcijo `getTodayInLjubljana(now?: Date): string`, ki vrne današnji datum v obliki `YYYY-MM-DD` po času `Europe/Ljubljana` (z `Intl.DateTimeFormat`, brez novih knjižnic).
+- [x] **T1.1** Ustvari `backend/src/utils/flowerOrderDate.ts` s funkcijo `getTodayInLjubljana(now?: Date): string`, ki vrne današnji datum v obliki `YYYY-MM-DD` po času `Europe/Ljubljana` (z `Intl.DateTimeFormat`, brez novih knjižnic).
   - Opravljeno, ko: funkcija je izvožena, tipizirana brez `any` in `npm run lint` v `backend` ne javi napak.
-- [ ] **T1.2** V isti datoteki dodaj `getMaxRequestedDate(today: string): string`: isti dan naslednjega meseca. Če tega dne ni, zadnji dan naslednjega meseca. Upošteva prelom leta.
+- [x] **T1.2** V isti datoteki dodaj `getMaxRequestedDate(today: string): string`: isti dan naslednjega meseca. Če tega dne ni, zadnji dan naslednjega meseca. Upošteva prelom leta.
   - Opravljeno, ko: funkcija je izvožena in lint je čist.
-- [ ] **T1.3** Dodaj `isValidDateString(value: unknown): value is string`: format `YYYY-MM-DD` in veljaven koledarski datum (povratna pretvorba).
+- [x] **T1.3** Dodaj `isValidDateString(value: unknown): value is string`: format `YYYY-MM-DD` in veljaven koledarski datum (povratna pretvorba).
   - Opravljeno, ko: funkcija je izvožena in lint je čist.
-- [ ] **T1.4** Dodaj `isRequestedDateInRange(value: string, now?: Date): boolean`: `today <= value <= max`, obe meji vključeni.
+- [x] **T1.4** Dodaj `isRequestedDateInRange(value: string, now?: Date): boolean`: `today <= value <= max`, obe meji vključeni.
   - Opravljeno, ko: funkcija je izvožena, uporablja T1.1 in T1.2, lint je čist.
-- [ ] **T1.5** Ustvari `backend/src/routes/flowerOrders.ts` iz predloge skilla. Dodaj konstante `MIN_QUANTITY = 1`, `MAX_QUANTITY = 50`, `MAX_NOTE_LENGTH = 500` in skupni `select` z vrnjenimi polji (plan 2.1).
+- [x] **T1.5** Ustvari `backend/src/routes/flowerOrders.ts` iz predloge skilla. Dodaj konstante `MIN_QUANTITY = 1`, `MAX_QUANTITY = 50`, `MAX_NOTE_LENGTH = 500` in skupni `select` z vrnjenimi polji (plan 2.1).
   - Opravljeno, ko: datoteka izvozi `Router`, importi imajo končnico `.js` in lint je čist.
-- [ ] **T1.6** Implementiraj `GET /` z `requireAuth`, ki vrne `findMany` z `where: { userId: req.session.userId }`, `orderBy: { createdAt: "desc" }` in `select`. Odgovor je `{ orders }`, ob napaki 500 s slovenskim sporočilom.
+- [x] **T1.6** Implementiraj `GET /` z `requireAuth`, ki vrne `findMany` z `where: { userId: req.session.userId }`, `orderBy: { createdAt: "desc" }` in `select`. Odgovor je `{ orders }`, ob napaki 500 s slovenskim sporočilom.
   - Opravljeno, ko: pot ustreza planu 2.2 in lint je čist.
-- [ ] **T1.7** Implementiraj validacijo za `POST /` po vrsti: telo je objekt, `type`, `size`, `quantity` (cela števila 1–50), `fulfillmentMethod`, `requestedDate` (veljaven datum, nato obdobje), `note` (neobvezna, niz, največ 500 znakov po `trim()`). Enum vrednosti vzemi iz `@prisma/client`, sporočila iz tabele v planu 2.1.
+- [x] **T1.7** Implementiraj validacijo za `POST /` po vrsti: telo je objekt, `type`, `size`, `quantity` (cela števila 1–50), `fulfillmentMethod`, `requestedDate` (veljaven datum, nato obdobje), `note` (neobvezna, niz, največ 500 znakov po `trim()`). Enum vrednosti vzemi iz `@prisma/client`, sporočila iz tabele v planu 2.1.
   - Opravljeno, ko: vsaka neveljavna vrednost vrne 400 z ustreznim sporočilom še pred klicem baze in lint je čist.
-- [ ] **T1.8** Implementiraj shranjevanje v `POST /` z `prisma.flowerOrder.create`. V `data` daj samo izrecno naštet nabor polj, `userId` vzemi iz seje, `requestedDate` kot `new Date(value + "T00:00:00.000Z")`, prazno opombo pa shrani kot `null`. Statusa ne nastavljaj. Odgovor je 201 `{ message, order }`, ob napaki 500.
+- [x] **T1.8** Implementiraj shranjevanje v `POST /` z `prisma.flowerOrder.create`. V `data` daj samo izrecno naštet nabor polj, `userId` vzemi iz seje, `requestedDate` kot `new Date(value + "T00:00:00.000Z")`, prazno opombo pa shrani kot `null`. Statusa ne nastavljaj. Odgovor je 201 `{ message, order }`, ob napaki 500.
   - Opravljeno, ko: `status`, `userId` in druga dodatna polja iz telesa se ne prenesejo v bazo, odgovor ustreza planu 2.1 in lint je čist.
-- [ ] **T1.9** V `backend/src/server.ts` uvozi `flowerOrderRoutes` in jo priklopi z `app.use("/api/flower-orders", flowerOrderRoutes)` pod `/api/auth`.
+- [x] **T1.9** V `backend/src/server.ts` uvozi `flowerOrderRoutes` in jo priklopi z `app.use("/api/flower-orders", flowerOrderRoutes)` pod `/api/auth`.
   - Opravljeno, ko: `npm run build` v `backend` uspe.
 
 ## 2. Backend: testi
 
 Skill: `write-backend-test`. Prisma je mockana, datumi so relativni na današnji dan v Ljubljani.
 
-- [ ] **T2.1** Ustvari `backend/tests/flowerOrderDate.test.ts` s testi za `getTodayInLjubljana` z fiksnim `now`, vključno s primerom `2026-12-07T23:30:00Z` → `2026-12-08`.
+- [x] **T2.1** Ustvari `backend/tests/flowerOrderDate.test.ts` s testi za `getTodayInLjubljana` z fiksnim `now`, vključno s primerom `2026-12-07T23:30:00Z` → `2026-12-08`.
   - Opravljeno, ko: testi tečejo zeleno z `npm test`.
-- [ ] **T2.2** Dodaj teste za `getMaxRequestedDate`: 7. 12. 2026 → 7. 1. 2027, 31. 1. 2027 → 28. 2. 2027, 31. 1. 2028 → 29. 2. 2028, 31. 3. → 30. 4.
+- [x] **T2.2** Dodaj teste za `getMaxRequestedDate`: 7. 12. 2026 → 7. 1. 2027, 31. 1. 2027 → 28. 2. 2027, 31. 1. 2028 → 29. 2. 2028, 31. 3. → 30. 4.
   - Opravljeno, ko: vsi primeri so zeleni.
-- [ ] **T2.3** Dodaj teste za `isValidDateString` (zavrne `2026-02-30`, `2026-13-01`, `26-12-07` in vrednosti, ki niso nizi) in `isRequestedDateInRange` (obe meji sprejeti, dan pred in dan po meji zavrnjena).
+- [x] **T2.3** Dodaj teste za `isValidDateString` (zavrne `2026-02-30`, `2026-13-01`, `26-12-07` in vrednosti, ki niso nizi) in `isRequestedDateInRange` (obe meji sprejeti, dan pred in dan po meji zavrnjena).
   - Opravljeno, ko: vsi primeri so zeleni.
-- [ ] **T2.4** Ustvari `backend/tests/flowerOrders.test.ts` z mockom Prisme (`user.findUnique`, `flowerOrder.create`, `flowerOrder.findMany`), mockom `connect-pg-simple` (`MemoryStore`) in pomožno funkcijo `loginAgent()`.
+- [x] **T2.4** Ustvari `backend/tests/flowerOrders.test.ts` z mockom Prisme (`user.findUnique`, `flowerOrder.create`, `flowerOrder.findMany`), mockom `connect-pg-simple` (`MemoryStore`) in pomožno funkcijo `loginAgent()`.
   - Opravljeno, ko: datoteka se zažene, obstoječi testi (`auth.test.ts`, `login.test.ts`) pa ostanejo zeleni.
-- [ ] **T2.5** Testi za dostop brez prijave: `GET` in `POST` vrneta 401, baza ni klicana.
+- [x] **T2.5** Testi za dostop brez prijave: `GET` in `POST` vrneta 401, baza ni klicana.
   - Opravljeno, ko: oba testa sta zelena.
-- [ ] **T2.6** Test uspešne oddaje: 201, `order.status === "PENDING"`, `create` klican z `userId` iz seje, v odgovoru ni `passwordHash`. Dodaj še test, da se `status: "APPROVED"` in tuj `userId` iz telesa ignorirata.
+- [x] **T2.6** Test uspešne oddaje: 201, `order.status === "PENDING"`, `create` klican z `userId` iz seje, v odgovoru ni `passwordHash`. Dodaj še test, da se `status: "APPROVED"` in tuj `userId` iz telesa ignorirata.
   - Opravljeno, ko: testa sta zelena in preverjata argumente `create`.
-- [ ] **T2.7** Testi datuma: sprejme danes in zadnji dovoljeni dan, zavrne včeraj, dan po meji, `"2026-02-30"`, `"jutri"` in manjkajoč datum (400, `create` ni klican).
+- [x] **T2.7** Testi datuma: sprejme danes in zadnji dovoljeni dan, zavrne včeraj, dan po meji, `"2026-02-30"`, `"jutri"` in manjkajoč datum (400, `create` ni klican).
   - Opravljeno, ko: vsi primeri so zeleni.
-- [ ] **T2.8** Testi količine (`it.each`): sprejme `1` in `50`, zavrne `0`, `51`, `-1`, `1.5`, `"2"` in manjkajočo količino.
+- [x] **T2.8** Testi količine (`it.each`): sprejme `1` in `50`, zavrne `0`, `51`, `-1`, `1.5`, `"2"` in manjkajočo količino.
   - Opravljeno, ko: vsi primeri so zeleni, pri zavrnjenih `create` ni klican.
-- [ ] **T2.9** Testi enum polj (`it.each`): neveljavni ali manjkajoči `type`, `size`, `fulfillmentMethod` vrnejo 400.
+- [x] **T2.9** Testi enum polj (`it.each`): neveljavni ali manjkajoči `type`, `size`, `fulfillmentMethod` vrnejo 400.
   - Opravljeno, ko: vsi primeri so zeleni.
-- [ ] **T2.10** Testi opombe: 500 znakov sprejeto, 501 zavrnjeno, vrednost, ki ni niz, zavrnjena, prazna opomba shranjena kot `null`, `DELIVERY` brez opombe sprejet.
+- [x] **T2.10** Testi opombe: 500 znakov sprejeto, 501 zavrnjeno, vrednost, ki ni niz, zavrnjena, prazna opomba shranjena kot `null`, `DELIVERY` brez opombe sprejet.
   - Opravljeno, ko: vsi primeri so zeleni.
-- [ ] **T2.11** Testi `GET`: 200 z `orders`, `findMany` klican z `where: { userId }` in `orderBy: { createdAt: "desc" }`, prazen seznam vrne `{ orders: [] }`.
+- [x] **T2.11** Testi `GET`: 200 z `orders`, `findMany` klican z `where: { userId }` in `orderBy: { createdAt: "desc" }`, prazen seznam vrne `{ orders: [] }`.
   - Opravljeno, ko: testi so zeleni.
-- [ ] **T2.12** Testi napake baze: `create` in `findMany` z `mockRejectedValue` vrneta 500.
+- [x] **T2.12** Testi napake baze: `create` in `findMany` z `mockRejectedValue` vrneta 500.
   - Opravljeno, ko: testa sta zelena in `npm test` v `backend` je v celoti zelen.
 
 ## 3. Frontend: koda
