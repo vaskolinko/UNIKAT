@@ -79,7 +79,8 @@ Testi:
 - Za vsako novo API pot dodaj teste za uspešen primer in vsaj eno napako validacije.
 
 Git:
-- Delaj v ločeni veji (`feature/...`, `fix/...`, `docs/...`), spremembe gredo v `main` samo prek pull requesta.
+- Razvoj poteka na veji `razvoj`. Spremembe gredo v `main` samo prek pull requesta iz `razvoj`. Ne ustvarjaj novih vej, razen če uporabnik to izrecno zahteva.
+- Pred začetkom dela preveri, da je `razvoj` posodobljen z `main`.
 - Commit sporočila so v slovenščini, kratka in opisna.
 
 ## Preden oddaš spremembo
