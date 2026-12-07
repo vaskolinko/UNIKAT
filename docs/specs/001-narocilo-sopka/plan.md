@@ -203,13 +203,15 @@ S fiksnim `now` (funkcije ga sprejmejo kot parameter):
 ### 5.3 Frontend: `FlowerOrderPage.test.tsx` (Testing Library, `fetch` z `vi.stubGlobal`)
 
 1. ob nalaganju pokliče `GET /api/flower-orders` s `credentials: "include"` in prikaže seznam (vrsta, količina, datum, status),
-2. polje za datum ima pravilna `min` in `max`, polje za količino `min="1"`, `max="50"` in `step="1"`, opomba `maxLength="500"`,
+2. polje za datum ima pravilna `min` in `max`, polje za količino `min="1"`, `max="50"` in `step="1"`, opomba `maxLength="500"`. Pričakovana `min` (danes) in `max` (isti dan naslednjega meseca) se v testu izračunata iz `new Date()`,
 3. ob veljavni oddaji pošlje `POST` s pravilnim JSON telesom in prikaže povzetek (vrsta, velikost, količina, način, datum, opomba, status),
 4. pri količini `0`, `51` ali `1.5` prikaže napako in **ne** pokliče `POST`,
-5. pri datumu izven obdobja prikaže napako in ne pokliče `POST`,
+5. pri datumu izven obdobja prikaže napako in ne pokliče `POST`. Neveljavna datuma (včeraj ter dan po zgornji meji) in veljaven datum (npr. danes + 3 dni) se izračunajo relativno na današnji dan,
 6. namig za naslov dostave se prikaže šele, ko je izbran način „Dostava“, in izgine ob preklopu nazaj na „Prevzem“,
 7. prikaže sporočilo strežnika ob odgovoru 400,
 8. na strani ni besedila o plačilu (`queryByText(/plačil/i)` je `null`).
+
+V testih strani ni zapisanih fiksnih datumov, da ostanejo zeleni ne glede na dan zagona. Fiksni datumi so dovoljeni samo v testih pomožnih funkcij za datum, kjer je datum vhod funkcije.
 
 `Dashboard.test.tsx` mora po spremembi `User.id` v `string` ostati zelen brez drugih sprememb. Prestane tudi `tsc -b` v `npm run build`, ki bi neskladje tipov ujel.
 
@@ -217,7 +219,11 @@ Plus `frontend/src/utils/flowerOrderDate.test.ts` za meje datuma, enako kot na b
 
 ### 5.4 Preverjanje pred predajo
 
-V `backend` in `frontend`: `npm run lint`, `npm test`, `npm run build`. Vse mora biti zeleno, obstoječi testi (`auth.test.ts`, `login.test.ts`, `Dashboard.test.tsx`) ostanejo nespremenjeni. Ročni preizkus: `docker start unikat-db`, oba `npm run dev`, prijava, oddaja naročila, preverjen seznam.
+V `backend` in `frontend`: `npm run lint`, `npm test`, `npm run build`. Vse mora biti zeleno, brez izklopljenih pravil in preskočenih testov. Obstoječa `auth.test.ts` in `login.test.ts` ostaneta nespremenjena. V `Dashboard.test.tsx` se spremeni samo `id` testnega uporabnika (razdelek 7, točka 4).
+
+**Ročni preizkus.** Agent zažene lokalno bazo (`docker start unikat-db`), backend in frontend (`npm run dev` v obeh mapah) in preveri, da `GET /api/health` vrne `OK`. Nato uporabniku pripravi seznam korakov za ročni preizkus po sprejemnih kriterijih 1–8 iz `spec.md`, s pričakovanim rezultatom pri vsakem koraku. Preizkus v brskalniku izvede uporabnik. Kriteriji veljajo za preverjene šele, ko uporabnik potrdi rezultate.
+
+**Samopregled.** Agent z `git diff` pregleda spremembe glede na `spec.md`, ta načrt in konvencije iz `AGENTS.md`: brez `any`, končnice `.js`, slovenska sporočila, `select` brez `passwordHash`, `userId` iz seje, nespremenjeni shema, migracije in odvisnosti. Najdbe popravi, ponovi lint, teste in build ter uporabniku pripravi povzetek: poti, statusne kode, spremenjene datoteke in testi.
 
 ## 6. Skilli
 
@@ -225,8 +231,7 @@ V `backend` in `frontend`: `npm run lint`, `npm test`, `npm run build`. Vse mora
 |---|---|
 | `add-api-endpoint` | ustvarjanje `flowerOrders.ts` iz predloge, validacija, priklop v `server.ts` |
 | `write-backend-test` | `flowerOrders.test.ts` in `flowerOrderDate.test.ts` (mock Prisme, `loginAgent`, relativni datumi) |
-| `run` | ročni preizkus delovanja aplikacije v brskalniku po implementaciji |
-| `code-review` | pregled diffa pred commitom |
+Uporabljeni so samo skilli projekta iz `.claude/skills/`. Zagon aplikacije za ročni preizkus in samopregled sprememb sta opisana v 5.4 in se izvedeta brez skillov.
 
 `write-adr` ni potreben, ker načrt ne spreminja arhitekture. Če želiš pravilo „danes po času `Europe/Ljubljana`, datumi kot `YYYY-MM-DD`“ zapisati kot splošno pravilo za vse rezervacije, lahko pripravim ADR 0006.
 
