@@ -7,6 +7,7 @@ import { Pool } from "pg";
 import { requireAuth } from "./middleware/authMiddleware.js";
 import authRoutes from "./routes/auth.js";
 import flowerOrderRoutes from "./routes/flowerOrders.js";
+import ownerFlowerOrderRoutes from "./routes/ownerFlowerOrders.js";
 
 dotenv.config();
 
@@ -68,6 +69,7 @@ app.use(
 
 app.use("/api/auth", authRoutes);
 app.use("/api/flower-orders", flowerOrderRoutes);
+app.use("/api/owner/flower-orders", ownerFlowerOrderRoutes);
 
 app.get("/", (_req, res) => {
   res.json({

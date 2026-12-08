@@ -10,6 +10,7 @@ import {
   isRequestedDateInRange,
   isValidDateString,
 } from "../utils/flowerOrderDate.js";
+import { isOneOf, isRecord } from "../utils/validation.js";
 
 const router = Router();
 
@@ -27,6 +28,8 @@ const flowerOrderSelect = {
   requestedDate: true,
   note: true,
   status: true,
+  decisionReason: true,
+  decidedAt: true,
   createdAt: true,
 } as const;
 
@@ -48,14 +51,6 @@ type ValidatedFlowerOrder = {
 type ValidationResult =
   | { ok: true; data: ValidatedFlowerOrder }
   | { ok: false; message: string };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isOneOf<T extends string>(value: unknown, allowed: readonly T[]): value is T {
-  return typeof value === "string" && (allowed as readonly string[]).includes(value);
-}
 
 // Preveri telo zahtevka in vrne samo dovoljena polja.
 // Polja, kot sta status in userId, se ne prenesejo naprej.

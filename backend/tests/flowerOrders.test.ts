@@ -388,6 +388,37 @@ describe("Naročila šopkov", () => {
       expect(args.select).not.toHaveProperty("userId");
     });
 
+    it("vrne status, razlog zavrnitve in čas odločitve", async () => {
+      const decidedAt = new Date(Date.now() - 3600000);
+      prismaMock.flowerOrder.findMany.mockResolvedValue([
+        {
+          id: "c",
+          type: "BOUQUET",
+          size: "SMALL",
+          quantity: 1,
+          fulfillmentMethod: "PICKUP",
+          requestedDate: new Date(Date.now() + 2 * 86400000),
+          note: null,
+          status: "REJECTED",
+          decisionReason: "Na želeni datum nimamo prostih kapacitet.",
+          decidedAt,
+          createdAt: new Date(Date.now() - 86400000),
+        },
+      ]);
+      const agent = await loginAgent();
+
+      const res = await agent.get("/api/flower-orders");
+
+      expect(res.status).toBe(200);
+      expect(res.body.orders[0]).toMatchObject({
+        status: "REJECTED",
+        decisionReason: "Na želeni datum nimamo prostih kapacitet.",
+        decidedAt: decidedAt.toISOString(),
+      });
+      const args = prismaMock.flowerOrder.findMany.mock.calls[0]![0];
+      expect(args.select).toMatchObject({ decisionReason: true, decidedAt: true });
+    });
+
     it("vrne prazen seznam, ko uporabnik nima naročil", async () => {
       const agent = await loginAgent();
 
