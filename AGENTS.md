@@ -11,6 +11,7 @@ npm install                # namestitev
 npx prisma migrate dev     # migracije na lokalni bazi (samo z dovoljenjem uporabnika)
 npm run dev                # razvojni strežnik, http://localhost:3000
 npm run lint               # ESLint
+npm run typecheck          # tsc --noEmit (esbuild v buildu tipov ne preverja)
 npm test                   # Vitest
 npm run build              # prisma generate + esbuild v dist/server.js
 ```
@@ -93,6 +94,8 @@ npm run lint
 npm test
 npm run build
 ```
+
+V `backend` poženi še `npm run typecheck`, ker build z esbuild tipov ne preverja. V `frontend` tipe preveri že `tsc` v `npm run build`.
 
 Če kaj od tega pade, napako popravi, preden spremembo predaš uporabniku. Ne izklapljaj pravil linterja in ne briši testov, da bi prišel skozi.
 

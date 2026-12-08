@@ -6,8 +6,12 @@ import BookingPage from "./pages/BookingPage";
 import GalleryPage from "./pages/GalleryPage";
 import CommunityPage from "./pages/CommunityPage";
 import FlowerOrderPage from "./pages/FlowerOrderPage";
+import OwnerFlowerOrdersPage from "./pages/OwnerFlowerOrdersPage";
 import type { User } from "./types";
 import { API_URL } from "./config";
+import { canManageOrders } from "./utils/roles";
+
+const OWNER_FLOWER_ORDERS_PATH = "/owner/flower-orders";
 function App() {
   const currentPath = window.location.pathname;
 
@@ -19,6 +23,7 @@ function App() {
   const isGalleryPage = currentPath === "/gallery";
   const isCommunityPage = currentPath === "/community";
   const isFlowerOrderPage = currentPath === "/flower-orders";
+  const isOwnerFlowerOrdersPage = currentPath === OWNER_FLOWER_ORDERS_PATH;
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,6 +43,15 @@ function App() {
 
       const data = await response.json();
       setCurrentUser(data.user);
+
+      // Stran za upravljanje naročil vidi samo lastnica. Pravice preverja strežnik.
+      if (
+        window.location.pathname === OWNER_FLOWER_ORDERS_PATH &&
+        !canManageOrders(data.user)
+      ) {
+        window.location.href = "/dashboard";
+        return;
+      }
 
       if (
         window.location.pathname === "/login" ||
@@ -181,6 +195,10 @@ if (currentUser && isCommunityPage) {
 
 if (currentUser && isFlowerOrderPage) {
   return <FlowerOrderPage />;
+}
+
+if (currentUser && isOwnerFlowerOrdersPage && canManageOrders(currentUser)) {
+  return <OwnerFlowerOrdersPage />;
 }
 
 if (isHomePage) {

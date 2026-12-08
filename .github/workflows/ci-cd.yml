@@ -29,6 +29,14 @@ jobs:
         working-directory: backend
         run: npm run lint
 
+      - name: Typecheck backend
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/dummy
+        run: |
+          npx prisma generate
+          npm run typecheck
+
       - name: Install frontend
         working-directory: frontend
         run: npm ci

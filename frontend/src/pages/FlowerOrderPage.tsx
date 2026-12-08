@@ -7,35 +7,18 @@ import type {
   FlowerOrderSize,
   FlowerOrderType,
   FulfillmentMethod,
-  OrderStatus,
 } from "../types";
 import { formatDate, getMaxRequestedDate, getToday } from "../utils/flowerOrderDate";
+import {
+  FULFILLMENT_LABELS,
+  SIZE_LABELS,
+  STATUS_LABELS,
+  TYPE_LABELS,
+} from "../utils/flowerOrderLabels";
 
 const MIN_QUANTITY = 1;
 const MAX_QUANTITY = 50;
 const MAX_NOTE_LENGTH = 500;
-
-const TYPE_LABELS: Record<FlowerOrderType, string> = {
-  BOUQUET: "Šopek",
-  ARRANGEMENT: "Aranžma",
-};
-
-const SIZE_LABELS: Record<FlowerOrderSize, string> = {
-  SMALL: "Majhna",
-  MEDIUM: "Srednja",
-  LARGE: "Velika",
-};
-
-const FULFILLMENT_LABELS: Record<FulfillmentMethod, string> = {
-  PICKUP: "Prevzem",
-  DELIVERY: "Dostava",
-};
-
-const STATUS_LABELS: Record<OrderStatus, string> = {
-  PENDING: "V obdelavi",
-  APPROVED: "Potrjeno",
-  REJECTED: "Zavrnjeno",
-};
 
 const DELIVERY_HINT = "Pri dostavi v opombo vpiši naslov dostave (ulica, hišna številka, kraj).";
 
@@ -391,6 +374,11 @@ function FlowerOrderPage() {
                           {TYPE_LABELS[order.type]} · {order.quantity}×
                         </strong>
                         <span>{formatDate(order.requestedDate)}</span>
+                        {order.status === "REJECTED" && order.decisionReason && (
+                          <span className="order-decision-reason">
+                            Razlog: {order.decisionReason}
+                          </span>
+                        )}
                       </div>
                       <span className={`order-status order-status-${order.status.toLowerCase()}`}>
                         {STATUS_LABELS[order.status]}
