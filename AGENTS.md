@@ -45,6 +45,9 @@ frontend/
   src/config.ts            # API_URL iz VITE_API_URL
   src/types.ts             # skupni tipi (User ...)
 docs/                      # dokumentacija projekta
+mcp-server/                # MCP strežnik "unikat" (stdio), kliče backend API
+  src/tools/               # MCP orodja
+  src/resources/           # MCP viri
 .github/workflows/ci-cd.yml  # CI/CD cevovod (lint, build, test, deploy)
 ```
 
@@ -127,3 +130,10 @@ Konfiguracija je v `.mcp.json`. Na voljo je GitHub MCP strežnik za repozitorij 
 - Ne mergaj PR-jev in ne spreminjaj nastavitev repozitorija.
 
 Token se bere iz okoljske spremenljivke `GITHUB_PAT` in ni zapisan v repozitoriju.
+
+Strežnik `unikat` (mapa `mcp-server/`, TypeScript, `@modelcontextprotocol/sdk` v1 + zod) teče lokalno prek stdio in kliče backend API z računom za agenta:
+
+- Orodja: `get_current_user`, `list_flower_orders` (neobvezen `status`), `create_flower_order`. Vir: `unikat://docs/flower-order-model`.
+- Pred uporabo: `cd mcp-server && npm install && npm run build`, backend mora teči. Okoljske spremenljivke: `UNIKAT_API_URL` (privzeto `http://localhost:3000`), `UNIKAT_AGENT_EMAIL`, `UNIKAT_AGENT_PASSWORD`. Poverilnic ne zapisuj v repozitorij.
+- Po spremembi v `mcp-server/` poženi `npm run build`. Validacija ostane na backendu, MCP strežnik je samo tanek klient. Če se spremeni model `FlowerOrder` ali validacija v `backend/src/routes/flowerOrders.ts`, posodobi tudi zod sheme in vir.
+- Podrobnosti so v `mcp-server/README.md`.

@@ -6,6 +6,16 @@
       "headers": {
         "Authorization": "Bearer ${GITHUB_PAT}"
       }
+    },
+    "unikat": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp-server/dist/index.js"],
+      "env": {
+        "UNIKAT_API_URL": "${UNIKAT_API_URL:-http://localhost:3000}",
+        "UNIKAT_AGENT_EMAIL": "${UNIKAT_AGENT_EMAIL}",
+        "UNIKAT_AGENT_PASSWORD": "${UNIKAT_AGENT_PASSWORD}"
+      }
     }
   }
 }
