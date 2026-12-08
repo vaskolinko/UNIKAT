@@ -21,6 +21,16 @@ Postopek za novo pot v `backend/`. Sledi korakom po vrsti in ne preskakuj testov
 - Importi imajo končnico `.js`:
   - `import prisma from "../config/prisma.js";`
   - `import { requireAuth } from "../middleware/authMiddleware.js";`
+- Poti, ki so namenjene samo lastnici, so pod `/api/owner/<ime>` (npr. `/api/owner/flower-orders`, datoteka `ownerFlowerOrders.ts`). Zaščiti jih na ravni routerja, takoj za `const router = Router();`, da zaščite ni mogoče pozabiti pri posamezni poti:
+
+  ```ts
+  import { UserRole } from "@prisma/client";
+  import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
+
+  router.use(requireAuth, requireRole(UserRole.OWNER));
+  ```
+
+  Vlogo preverja `requireRole` iz `backend/src/middleware/authMiddleware.ts`, ki jo pri vsaki zahtevi prebere iz baze (seja hrani samo `userId`). Vloge ne preverjaj ročno v posamezni poti in je ne beri iz telesa zahtevka. Vloga `ADMIN` do poti za lastnico nima dostopa (ADR 0003).
 
 ## 3. Validacija in poslovna pravila
 
@@ -56,6 +66,13 @@ Uporabi skill `write-backend-test`. Za vsako novo pot dodaj vsaj:
 - uspešen primer (pravilna statusna koda in oblika odgovora),
 - vsaj en primer neveljavnih podatkov (400) in preverjanje, da se baza ni klicala,
 - dostop brez prijave (401), če je pot zaščitena.
+
+Pri poteh za lastnico (`/api/owner/...`) za vsako pot dodaj še:
+
+- 403 za prijavljenega uporabnika z vlogo `CUSTOMER` in z vlogo `ADMIN` (`it.each`) ter preverjanje, da se baza za naročila oziroma zapise ni klicala,
+- uspešen dostop z vlogo `OWNER`.
+
+Ker `requireRole` ob vsaki zahtevi bere vlogo iz baze, mora `loginAgent(role)` po prijavi nastaviti še `prismaMock.user.findUnique.mockResolvedValue({ id, role })`. Primer je v `backend/tests/ownerFlowerOrders.test.ts`.
 
 ## 7. Preverjanje
 
