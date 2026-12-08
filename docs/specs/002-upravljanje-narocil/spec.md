@@ -27,7 +27,7 @@ Izven obsega:
 
 ## Zahteve
 
-1. Do upravljanja naročil imata dostop samo vlogi `OWNER` in `ADMIN`. Vloga se preverja na strežniku.
+1. Do upravljanja naročil ima dostop samo vloga `OWNER`. Vloga `ADMIN` do upravljanja naročil nima dostopa, ker pravice administratorja ostanejo ločene od poslovnih odločitev lastnice (ADR 0003). Vloga se preverja na strežniku.
 2. Lastnica vidi vsa naročila vseh strank, urejena od najnovejšega. Seznam lahko filtrira po statusu (`PENDING`, `APPROVED`, `REJECTED`).
 3. Pri vsakem naročilu vidi ime in priimek stranke, vrsto izdelka, velikost, količino, želeni datum, način izvedbe, opombo stranke in status.
 4. Odločiti se je mogoče samo pri naročilu s statusom `PENDING`. Že potrjenega ali zavrnjenega naročila ni mogoče ponovno spremeniti.
@@ -45,7 +45,7 @@ Izven obsega:
 4. Poskus odločitve pri naročilu, ki ni v statusu `PENDING`, vrne napako 409 s sporočilom, naročilo pa se ne spremeni.
 5. Neveljavna odločitev (vrednost ni potrditev ali zavrnitev) ali razlog daljši od 500 znakov vrne napako 400.
 6. Naročilo, ki ne obstaja, vrne napako 404.
-7. Neprijavljen uporabnik dobi napako 401, prijavljena stranka (`CUSTOMER`) pa napako 403. Stranka strani za upravljanje ne vidi.
+7. Neprijavljen uporabnik dobi napako 401, prijavljen uporabnik z vlogo `CUSTOMER` ali `ADMIN` pa napako 403. Uporabnika s tema vlogama strani za upravljanje ne vidita.
 8. Stranka po odločitvi v svojem seznamu naročil vidi status `APPROVED` ali `REJECTED` in pri zavrnitvi razlog, če je bil vpisan.
 9. Obstoječi testi, lint in build ostanejo uspešni, cevovod na pull requestu je zelen.
 
