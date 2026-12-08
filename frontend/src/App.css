@@ -1287,3 +1287,112 @@ body {
     padding: 25px;
   }
 }
+
+/* Upravljanje naročil šopkov za lastnico (/owner/flower-orders) */
+.owner-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.owner-orders-header h3 {
+  margin: 0;
+}
+
+.owner-orders-filter {
+  min-width: 200px;
+  margin: 0;
+}
+
+.owner-order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.owner-order-item {
+  padding: 22px 0;
+  border-bottom: 1px solid #efe8de;
+}
+
+.owner-order-item:last-child {
+  border-bottom: none;
+}
+
+.owner-order-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.owner-order-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.owner-order-details dt {
+  color: var(--muted);
+}
+
+.owner-order-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.owner-order-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.owner-order-actions button {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.owner-order-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.decision-approve {
+  border: none;
+  background: var(--sage-dark);
+  color: white;
+}
+
+.decision-reject {
+  border: 1px solid #9a4f45;
+  background: #f6e1dc;
+  color: #9a4f45;
+}
+
+.decision-cancel {
+  border: 1px solid #e4ddd3;
+  background: transparent;
+  color: var(--text);
+}
+
+.owner-order-reject .form-group {
+  margin-bottom: 12px;
+}
+
+.order-list-item div .order-decision-reason {
+  color: #9a4f45;
+  overflow-wrap: anywhere;
+}

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import Dashboard from "./Dashboard";
-import type { User } from "../types";
+import type { User, UserRole } from "../types";
 
 const user: User = {
   id: "3f2b8c1e-5d4a-4e6f-9a7b-1c2d3e4f5a6b",
@@ -46,4 +46,20 @@ describe("Dashboard", () => {
     expect(screen.getAllByText("Skupnost").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Naroči termin").length).toBeGreaterThan(0);
   });
+
+  it("lastnici prikaže povezavo do upravljanja naročil", () => {
+    render(<Dashboard currentUser={{ ...user, role: "OWNER" }} onLogout={() => {}} />);
+
+    const link = screen.getByRole("link", { name: /Upravljanje naročil/ });
+    expect(link.getAttribute("href")).toBe("/owner/flower-orders");
+  });
+
+  it.each<UserRole>(["CUSTOMER", "ADMIN"])(
+    "vlogi %s povezave do upravljanja naročil ne prikaže",
+    (role) => {
+      render(<Dashboard currentUser={{ ...user, role }} onLogout={() => {}} />);
+
+      expect(screen.queryByText("Upravljanje naročil")).toBeNull();
+    }
+  );
 });

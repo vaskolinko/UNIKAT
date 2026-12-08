@@ -1,4 +1,5 @@
 import type { User } from "../types";
+import { canManageOrders } from "../utils/roles";
 
 
 type DashboardProps = {
@@ -79,6 +80,18 @@ function Dashboard({ currentUser, onLogout }: DashboardProps) {
             </p>
             <strong>Vstopi →</strong>
           </a>
+
+          {canManageOrders(currentUser) && (
+            <a href="/owner/flower-orders" className="dashboard-card">
+              <span>✎</span>
+              <h3>Upravljanje naročil</h3>
+              <p>
+                Preglej naročila šopkov in
+                aranžmajev ter jih potrdi ali zavrni.
+              </p>
+              <strong>Odpri →</strong>
+            </a>
+          )}
         </div>
       </section>
 

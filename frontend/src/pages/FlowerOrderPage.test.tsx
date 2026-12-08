@@ -51,6 +51,8 @@ const existingOrder: FlowerOrder = {
   requestedDate: `${addDays(today, 5)}T00:00:00.000Z`,
   note: null,
   status: "APPROVED",
+  decisionReason: null,
+  decidedAt: null,
   createdAt: new Date().toISOString(),
 };
 
@@ -137,6 +139,50 @@ describe("FlowerOrderPage", () => {
     expect(within(list).getByText("Potrjeno")).toBeTruthy();
   });
 
+  it("pri zavrnjenem naročilu prikaže razlog, pri drugih pa ne", async () => {
+    mockFetch({
+      ok: true,
+      body: {
+        orders: [
+          {
+            ...existingOrder,
+            id: "order-rejected",
+            type: "BOUQUET",
+            status: "REJECTED",
+            decisionReason: "Na želeni datum nimamo prostih kapacitet.",
+            decidedAt: new Date().toISOString(),
+          },
+          {
+            ...existingOrder,
+            id: "order-rejected-no-reason",
+            quantity: 7,
+            status: "REJECTED",
+            decisionReason: null,
+            decidedAt: new Date().toISOString(),
+          },
+          { ...existingOrder, decidedAt: new Date().toISOString() },
+        ],
+      },
+    });
+
+    await renderPage();
+
+    const list = screen.getByRole("region", { name: "Moja naročila" });
+    const items = within(list).getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+
+    expect(within(items[0]!).getByText("Zavrnjeno")).toBeTruthy();
+    expect(
+      within(items[0]!).getByText("Razlog: Na želeni datum nimamo prostih kapacitet.")
+    ).toBeTruthy();
+
+    expect(within(items[1]!).getByText("Zavrnjeno")).toBeTruthy();
+    expect(within(items[1]!).queryByText(/Razlog:/)).toBeNull();
+
+    expect(within(items[2]!).getByText("Potrjeno")).toBeTruthy();
+    expect(within(items[2]!).queryByText(/Razlog:/)).toBeNull();
+  });
+
   it("prikaže sporočilo, ko stranka nima naročil", async () => {
     mockFetch({ ok: true, body: { orders: [] } });
 
@@ -172,6 +218,8 @@ describe("FlowerOrderPage", () => {
       requestedDate: `${validDate}T00:00:00.000Z`,
       note: "Bele vrtnice",
       status: "PENDING",
+      decisionReason: null,
+      decidedAt: null,
       createdAt: new Date().toISOString(),
     };
     mockFetch(
